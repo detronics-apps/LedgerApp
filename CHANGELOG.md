@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.13
+- How-to page: the "Knowledge spreads" reason in "Why can everyone see the
+  Company Ledger?" now also says the ledger shows people who want to help
+  where help is needed.
+
 ## 0.6.12
 - How-to page: "What is this tool for?" is now short - why we need it, what
   we are fixing, what you need to do. "What this tool is not" is its own
