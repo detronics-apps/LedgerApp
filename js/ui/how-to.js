@@ -176,25 +176,17 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
   const rules = activeRules(settings);
 
   return wireAccordion(el('div', {}, [
-    section('What is this tool for? (and what it is not)', [
-      el('p', {}, el('strong', { text: 'The aim: find the gaps in how the company runs, before they turn into problems.' })),
-      el('p', {}, "Every company has work that is not in anyone's job description. Someone is the one who always sorts out the printer when it jams. Someone knows how a certain client likes their drawings set up. Someone quietly shows each new hire how things work here. This work keeps things running, and most of the time it is done by one person who simply picked it up."),
-      el('p', {}, "That is fine while that person is here. But if they get sick, go on leave, or leave the company, that work stops, and nobody knew it was only them. That is a gap. A gap nobody knows about is a risk to the company, and we cannot fix a gap we cannot see."),
-      el('p', {}, "The bigger the company gets, the more this matters. A small team can get by on everyone knowing who does what. A bigger company cannot. We have a responsibility to build a company with a good foundation, and not one with gaps everywhere that depend on one person."),
-      el('p', {}, "We know these gaps are being filled by individuals, and that is a good thing. Nobody is in trouble for being the one who fills a gap. This tool is how we capture that work and see it. Once we can see it, we can put things in place, like a backup person, a written guide, or a shared tool, so the work carries on when that person is away. That also means the person is no longer carrying it alone."),
-      el('h4', { text: 'Why does the company need you to log it?' }),
-      el('p', {}, "Because you are the only one who knows what you did, how long you have been doing it, and what would happen if you were not there. Managers and colleagues can see the result, but usually not the work behind it. Your entry is the quickest and most accurate way for the company to find the gap."),
+    section('What is this tool for?', [
+      el('h4', { text: 'Why we need it' }),
+      el('p', {}, 'Some work is only done by one person. If that person gets sick, goes on leave, or leaves, the work stops, and nobody knew it was only them. That is a risk to the company, and it grows as the company grows.'),
+      el('h4', { text: 'What we are fixing' }),
+      el('p', {}, 'Gaps that depend on one person. Individuals are already filling these gaps, and that is a good thing. This tool captures that work so we can see it. Then we can put things in place, like a backup person, a written guide, or a shared tool, so the work carries on when that person is away.'),
+      el('h4', { text: 'What you need to do' }),
+      el('p', {}, 'Log the genuine gaps you fill: work outside your normal duties that the company would miss if you were away. Write down what actually happened, in plain words. A short entry is enough. The steps are in "How do I log an entry?" below.'),
       el('p', {}, el('strong', { text: 'This is not a place to show off what you did.' })),
-      el('p', {}, "It is a place to record genuine gaps you filled, so that the company can reduce its risk as it grows. It is not a test, and nobody is at fault if something is not logged. The company just cannot see that gap yet. Being thanked for good work is a nice side effect, but it is not the reason this tool exists."),
-      el('h4', { text: 'The mindset we want' }),
-      el('ul', {}, [
-        el('li', { text: 'Log genuine gaps. Write down work you did outside your normal duties that the company would miss if you were away.' }),
-        el('li', { text: 'Be honest and plain. Write down what actually happened. You don\'t need to make it sound bigger.' }),
-        el('li', { text: 'Think about the company, not about yourself. Your entry helps the company see where it depends on one person. It is not about building up your score.' }),
-        el('li', { text: 'Notice gaps other people fill too. If someone is covering something that is missing from the ledger, tell them to log it.' }),
-        el('li', { text: 'Log in small steps. A short entry now is better than a long one you never write.' }),
-      ]),
-      el('h4', { text: 'What this tool is not' }),
+      el('p', {}, 'Nobody is at fault if something is not logged. The company just cannot see that gap yet.'),
+    ]),
+    section('What this tool is not', [
       el('ul', {}, [
         el('li', { text: 'Not a place to show off. It is for genuine gaps you filled, not a list of everything you did.' }),
         el('li', { text: 'Not a bonus or pay tool. Points are not money, and your score does not decide your salary.' }),
@@ -211,8 +203,7 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
     ]),
     section('Why this will only ever be a measuring tool', [
       el('p', {}, el('strong', { text: "There's a rule called Goodhart's law: when a measure becomes a target, it stops being a good measure." })),
-      el('p', {}, "Here is what that means. Say engineers were told to check as many drawings as they can each day. The number of drawings checked would go up, but the checking would get rushed. The number now shows how fast people go, not how well the work is done. The measure stopped telling us the truth because people started aiming at it."),
-      el('p', {}, "The same would happen here. If points became a target, for example a goal to reach, a bonus to earn, or a place in a ranking, people would start writing entries to get the number up. Entries would sound bigger, and there would be more of them. The scores would rise, but they would no longer show the real effort. We would lose the one thing this tool is for: finding out what we do not know."),
+      el('p', {}, "Once people start aiming at the number, the number stops telling us the truth. If points became a target, for example a goal to reach, a bonus to earn, or a place in a ranking, people would write entries to get the number up. The scores would rise, but they would no longer show the real gaps. We would lose the one thing this tool is for: finding out what we do not know."),
       el('p', {}, el('strong', { text: 'So the rule is simple: this tool is only used to gather data. It will never be connected to any target.' })),
       el('ul', {}, [
         el('li', { text: 'No bonus, pay, or promotion is worked out from your points.' }),

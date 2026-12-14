@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.12
+- How-to page: "What is this tool for?" is now short - why we need it, what
+  we are fixing, what you need to do. "What this tool is not" is its own
+  section for anyone who wants it. Removed the invented examples (printer,
+  client drawings, new hire, drawings-checked) from this section and from
+  the Goodhart's law section.
+
 ## 0.6.11
 - How-to page: refocused "What is this tool for?" on the company, after
   feedback from the first engineers using it. It is not a place to show off
