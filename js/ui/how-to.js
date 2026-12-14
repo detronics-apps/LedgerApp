@@ -177,12 +177,17 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
 
   return wireAccordion(el('div', {}, [
     section('What is this tool for? (and what it is not)', [
-      el('p', {}, el('strong', { text: 'The aim: make sure the company knows what it does not know.' })),
-      el('p', {}, "A lot of useful work happens outside anyone's job description - helping a colleague, fixing something that was broken, writing something down so the next person doesn't have to ask. Management can't see most of it. And what nobody knows about, nobody can say thank you for, support, or build on."),
-      el('p', {}, "This tool is for you. It's how you get your extra effort seen. We want to be a company that helps people grow, builds them up, and says thanks where it's due - and we can only do that for things we know about."),
+      el('p', {}, el('strong', { text: 'The aim: find the gaps in how the company runs, before they turn into problems.' })),
+      el('p', {}, "Every company has work that is not in anyone's job description. Someone is the one who always sorts out the printer when it jams. Someone knows how a certain client likes their drawings set up. Someone quietly shows each new hire how things work here. This work keeps things running, and most of the time it is done by one person who simply picked it up."),
+      el('p', {}, "That is fine while that person is here. But if they get sick, go on leave, or leave the company, that work stops, and nobody knew it was only them. That is a gap. A gap nobody knows about is a risk to the company, and we cannot fix a gap we cannot see."),
+      el('p', {}, "The bigger the company gets, the more this matters. A small team can get by on everyone knowing who does what. A bigger company cannot. We have a responsibility to build a company with a good foundation, and not one with gaps everywhere that depend on one person."),
+      el('p', {}, "We know these gaps are being filled by individuals, and that is a good thing. Nobody is in trouble for being the one who fills a gap. This tool is how we capture that work and see it. Once we can see it, we can put things in place, like a backup person, a written guide, or a shared tool, so the work carries on when that person is away. That also means the person is no longer carrying it alone."),
+      el('h4', { text: 'Why does it ask you to log it?' }),
+      el('p', {}, "Not because it is your duty, and not as a test. You are the only one who knows what you did, how long you have been doing it, and what would happen if you were not there. Managers and colleagues can see the result, but usually not the effort behind it. Your own entry is the quickest and most accurate way for the company to learn about it."),
+      el('p', {}, "If something is not logged, nobody is at fault. It just means the company cannot see that gap yet. It also means nobody can say thank you for it, so logging is how you get seen and thanked too. We want to be a company that helps people grow, builds them up, and says thanks where it is due, and we can only do that for work we know about."),
       el('h4', { text: 'The mindset we want' }),
       el('ul', {}, [
-        el('li', { text: 'Log it yourself. If you don\'t, nobody can be blamed for not noticing. Nobody else is going to do it for you.' }),
+        el('li', { text: 'Log what you did, as you go. You are the best person to describe it, because you know what it took.' }),
         el('li', { text: 'Be honest and plain. Write down what actually happened. You don\'t need to make it sound bigger.' }),
         el('li', { text: 'Compare yourself with yourself. Your score is there to show your own effort over time, not to measure you against a colleague.' }),
         el('li', { text: 'Notice other people\'s effort too. If something good someone did is missing from the ledger, tell them to log it.' }),

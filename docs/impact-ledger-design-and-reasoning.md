@@ -43,9 +43,22 @@ grows as a result. You cannot do any of that for effort you do not know
 about.
 
 So the tool is built around one idea: **make sure the company knows what it
-does not know.** It is a tool for each person who uses it. It is how you get
-your extra effort seen. If you do not log it, nobody can be blamed for not
-noticing it.
+does not know.** That is a risk management idea. Work that only one person
+does is a gap. If that person gets sick, goes on leave or leaves, the work
+stops, and nobody knew it was only them. The bigger the company gets, the
+more of these gaps there are, and the more responsibility the company has to
+build a good foundation that does not depend on one person.
+
+These gaps are being filled by individuals, and that is a good thing.
+Nobody is in trouble for filling one. The tool captures that work so the
+company can see it, and then put things in place (a backup person, a written
+guide, a shared tool) so the work carries on in that person's absence.
+
+It is also a tool for each person who uses it. You are the only one who knows
+what you did and what it took, so your own entry is the quickest and most
+accurate way for the company to learn about it. If something is not logged,
+nobody is at fault. The company just cannot see that gap yet, and nobody can
+say thank you for it.
 
 ### Why a tool at all
 

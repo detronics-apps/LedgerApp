@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.10
+- How-to page: rewrote "What is this tool for?" around risk management.
+  Work only one person does is a gap; if that person is sick, on leave or
+  leaves, the work stops. The tool captures those gaps so the company can put
+  backups in place, and the bigger the company gets the more this matters.
+  Also replaced the "if you don't log it, nobody can be blamed" wording with
+  a plain explanation of why it asks you to log it (you are the only one who
+  knows what it took), without putting pressure on the person.
+
 ## 0.6.9
 - How-to page: new section "Why this will only ever be a measuring tool".
   Explains Goodhart's law (when a measure becomes a target, it stops being
