@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.11
+- How-to page: refocused "What is this tool for?" on the company, after
+  feedback from the first engineers using it. It is not a place to show off
+  what you did; it is a place to record genuine gaps you filled so the
+  company can reduce its risk as it grows. Replaced the "get seen and
+  thanked" framing (now only a side effect), rewrote the mindset list around
+  genuine gaps and the company, and added "Not a place to show off".
+
 ## 0.6.10
 - How-to page: rewrote "What is this tool for?" around risk management.
   Work only one person does is a gap; if that person is sick, on leave or

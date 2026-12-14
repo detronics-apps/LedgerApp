@@ -54,11 +54,14 @@ Nobody is in trouble for filling one. The tool captures that work so the
 company can see it, and then put things in place (a backup person, a written
 guide, a shared tool) so the work carries on in that person's absence.
 
-It is also a tool for each person who uses it. You are the only one who knows
-what you did and what it took, so your own entry is the quickest and most
-accurate way for the company to learn about it. If something is not logged,
-nobody is at fault. The company just cannot see that gap yet, and nobody can
-say thank you for it.
+The focus is the whole company, not the individual. Feedback from the first
+engineers to use the tool made this clear: it is not a place to show off what
+you did. It is a place to record genuine gaps you filled, so the company can
+reduce its risk as it grows. You are the only one who knows what you did and
+what it took, so your own entry is the quickest and most accurate way for the
+company to find the gap. If something is not logged, nobody is at fault. The
+company just cannot see that gap yet. Being thanked is a side effect, not the
+reason the tool exists.
 
 ### Why a tool at all
 
