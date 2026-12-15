@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.18
+- Company Ledger: the filters start collapsed (and stay as you leave them), the
+  Person column is hidden for everyone including admins, which gives the
+  Description column more room. The "Hide names" setting is removed because
+  names are now always hidden here.
+- Table headers shortened: "Doc" (how well documented) and "Find it at".
+  The CSV export column is also "Find it at".
+
 ## 0.6.17
 - Relog and Edit are now round icon buttons (circular arrows, pencil), like
   Flag and Delete.

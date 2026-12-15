@@ -16,7 +16,7 @@ import { formatDate } from './format.js';
 import { entriesToCsv } from './csv.js';
 import { FLAG_STATUSES, flagReasonLabel, flagStatusLabel, hasActiveFlagFrom } from './flags.js';
 
-export const APP_VERSION = '0.6.17';
+export const APP_VERSION = '0.6.18';
 
 const THEME_KEY = 'impact-ledger-theme';
 const THEME_ORDER = ['system', 'light', 'dark'];
@@ -36,7 +36,7 @@ function applyTheme(theme) {
   else document.documentElement.setAttribute('data-theme', theme);
 }
 
-const DEFAULT_LEDGER_FILTERS = { enabled: true, dateStart: '', dateEnd: '', categoryId: 'all', taskId: 'all' };
+const DEFAULT_LEDGER_FILTERS = { enabled: true, dateStart: '', dateEnd: '', categoryId: 'all', taskId: 'all', panelOpen: false };
 
 const state = {
   user: null, isAdmin: false, adminCategoryIds: [],
@@ -226,7 +226,6 @@ function renderMyFlags() {
 }
 
 function renderLedger() {
-  const canSeeIdentity = state.isAdmin || isScopedAdmin();
   // Deletion is destructive in a way editing isn't, so it stays reserved for
   // full ("All categories") admins - a category-scoped admin never sees it,
   // even for their own category. Matches firestore.rules' delete rule.
@@ -254,11 +253,11 @@ function renderLedger() {
   });
   const clearBtn = el('button', {
     type: 'button', class: 'btn', text: 'Clear filters',
-    on: { click: () => { state.ledgerFilters = { ...DEFAULT_LEDGER_FILTERS }; renderView(); } },
+    on: { click: () => { state.ledgerFilters = { ...DEFAULT_LEDGER_FILTERS, panelOpen: f.panelOpen }; renderView(); } },
   });
 
   return el('div', {}, [
-    el('details', { class: 'panel explain', open: true }, [
+    el('details', { class: 'panel explain', open: f.panelOpen, on: { toggle: (e) => { f.panelOpen = e.target.open; } } }, [
       el('summary', { text: 'Filters' }),
       field('From', startInput),
       field('To', endInput),
@@ -267,11 +266,8 @@ function renderLedger() {
       el('div', { class: 'btn-row' }, [toggleBtn, clearBtn]),
     ]),
     buildEntriesTable(sortedByDateDesc(filtered), {
-      // Nobody but an admin sees real names/emails unless anonymized identifiers
-      // are turned on for everyone else (settings.anonymizeLedgerEnabled) - the
-      // column is hidden entirely otherwise, not just shown with real identity.
-      showOwner: canSeeIdentity || state.settings.anonymizeLedgerEnabled,
-      anonymize: state.settings.anonymizeLedgerEnabled && !canSeeIdentity,
+      // The Company Ledger never shows who logged an entry - not even to admins.
+      showOwner: false,
       showPoints: false,
       onDelete: showDeleteColumn ? (entry) => data.deleteEntry(entry.id).catch((err) => toast(err.message || 'Could not delete - try again.')) : null,
       onFlag: (entry, { reason, note }) => data.submitFlag(entry.id, entry.categoryId, { reason, note, flaggedBy: state.user.uid, flaggedByEmail: state.user.email })

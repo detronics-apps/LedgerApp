@@ -34,13 +34,12 @@ function buildFlagForm(entry, colspan, onFlag) {
 export function buildEntriesTable(entries, {
   showOwner = true, showPoints = true,
   onEdit = null, onDelete = null, onRelog = null, onFlag = null, currentUid = null, hasMyActiveFlag = () => false,
-  anonymize = false,
 } = {}) {
   if (entries.length === 0) {
     return el('p', { class: 'muted', text: 'Nothing logged yet.' });
   }
 
-  const headers = ['Date', 'Category', 'Task', 'Impact', 'Documented', 'Description', 'Where to find it'];
+  const headers = ['Date', 'Category', 'Task', 'Impact', 'Doc', 'Description', 'Find it at'];
   if (showPoints) headers.splice(5, 0, 'Points');
   if (showOwner) headers.splice(1, 0, 'Person');
   if (onEdit || onDelete || onRelog || onFlag) headers.push('');
@@ -69,8 +68,7 @@ export function buildEntriesTable(entries, {
           : el('span', { text: entry.evidenceUrl })),
     ];
     if (showOwner) {
-      const personLabel = anonymize ? `Employee ${(entry.uid || '').slice(-4)}` : entry.displayName;
-      cells.splice(1, 0, el('td', { text: personLabel }));
+      cells.splice(1, 0, el('td', { text: entry.displayName }));
     }
 
     // Whether an entry has been flagged is never shown here - not to other

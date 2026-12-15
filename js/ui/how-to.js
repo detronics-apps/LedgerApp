@@ -143,7 +143,7 @@ function adminSections(isFullAdmin) {
           el('li', { text: 'Task weight can be changed: edit the "Weight" field on a task\'s row in "Manage Tasks & Categories" and click Save to make that task worth more or less.' }),
           el('li', { text: 'Category weight comes from a contribution type, not a number you set per category. Pick Cultural, Operational, or Leadership on a category\'s row. Each type\'s own weight (default x1 / x1.5 / x2) is set on the "Settings" tab - change it there and every category of that type updates immediately.' }),
           el('li', { text: 'Weight changes are never retroactive. They only affect entries logged, edited, or relinked after the change - each entry keeps the points it was given when it was saved.' }),
-          el('li', { text: 'The other pilot rules - daily entry caps, weekly point caps, a once-a-week limit on impact-5 entries, ledger anonymisation, and management validation of high scores - are all turned on and tuned from the "Settings" tab. Turning one on updates what everyone else sees on this How-to page automatically.' }),
+          el('li', { text: 'The other pilot rules - daily entry caps, weekly point caps, a once-a-week limit on impact-5 entries, and management validation of high scores - are all turned on and tuned from the "Settings" tab. Turning one on updates what everyone else sees on this How-to page automatically.' }),
         ]),
       ]),
     );
@@ -225,7 +225,7 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
       el('p', {}, 'There are limits on what is shared, so it does not turn into a scoreboard:'),
       el('ul', {}, [
         el('li', { text: 'Points are hidden on the Company Ledger. People see what was done, not who scored the most.' }),
-        el('li', { text: 'Names are hidden. Other employees do not see who logged an entry.' }),
+        el('li', { text: 'Names are hidden on the Company Ledger, for everyone, admins included.' }),
         el('li', { text: 'There is no ranking anywhere.' }),
         el('li', { text: 'Nobody sees who flagged an entry, except admins. The person who logged it does not, and neither do other employees.' }),
       ]),

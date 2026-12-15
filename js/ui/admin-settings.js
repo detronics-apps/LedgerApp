@@ -44,8 +44,6 @@ export function buildSettingsView(settings, onUpdate) {
     toggleRow('Cap total points per week', null, settings.weeklyPointsCapEnabled, (v) => save({ weeklyPointsCapEnabled: v })),
     numberRow('Weekly point cap', settings.weeklyPointsCap, (v) => save({ weeklyPointsCap: v })),
 
-    toggleRow('Hide names in the Company Ledger for regular employees', 'Admins still see names everywhere. This hides the name in this app\'s own display only - see README "Known limitations".', settings.anonymizeLedgerEnabled, (v) => save({ anonymizeLedgerEnabled: v })),
-
     toggleRow('Flag high-scoring entries for management validation', null, settings.managementValidationEnabled, (v) => save({ managementValidationEnabled: v })),
     numberRow('Validation threshold (points)', settings.managementValidationThreshold, (v) => save({ managementValidationThreshold: v })),
     ]),
