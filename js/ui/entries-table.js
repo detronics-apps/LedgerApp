@@ -48,7 +48,7 @@ export function buildEntriesTable(entries, {
     // clickable link; anything else renders as plain text, never as an <a>.
     const evidenceIsLink = /^https?:\/\//i.test(entry.evidenceUrl || '');
     const cells = [
-      el('td', { text: formatDate(entry.date) }),
+      el('td', { class: 'nowrap', text: formatDate(entry.date) }),
       el('td', { text: entry.categoryName }),
       el('td', {}, [
         entry.isCustomTask ? (entry.customTaskName || 'Untitled') : entry.taskName,
@@ -57,8 +57,8 @@ export function buildEntriesTable(entries, {
       el('td', { text: String(entry.impact) }),
       el('td', { text: String(entry.proof) }),
       ...(showPoints ? [el('td', { class: 'value', text: formatPoints(entry.points) })] : []),
-      el('td', { text: entry.description }),
-      el('td', {}, !entry.evidenceUrl ? null
+      el('td', { class: 'wrap', text: entry.description }),
+      el('td', { class: 'wrap' }, !entry.evidenceUrl ? null
         : evidenceIsLink
           ? el('a', { href: entry.evidenceUrl, target: '_blank', rel: 'noopener', title: entry.evidenceUrl, text: 'View' })
           : el('span', { text: entry.evidenceUrl })),

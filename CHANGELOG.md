@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.14
+- Fixed: the pinned Delete/Flag column added in 0.6.2 sat on top of the
+  Evidence column. The real cause was a long unbroken piece of evidence or
+  description text forcing the table wider than its box. Description and
+  Evidence cells now wrap long text, so the table fits and the actions
+  column is back to a normal column. Dates no longer wrap onto three lines.
+
 ## 0.6.13
 - How-to page: the "Knowledge spreads" reason in "Why can everyone see the
   Company Ledger?" now also says the ledger shows people who want to help
