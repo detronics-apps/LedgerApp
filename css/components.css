@@ -72,6 +72,19 @@ input, select, textarea {
 table.table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
 table.table th, table.table td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
 table.table .entry-actions { display: flex; flex-wrap: wrap; gap: var(--space-1, 4px); }
+/* Phone: each entry becomes a card, so nothing is hidden off to the right. */
+@media (max-width: 560px) {
+  table.entries { min-width: 0; }
+  table.entries thead { display: none; }
+  table.entries, table.entries tbody, table.entries tr, table.entries td { display: block; }
+  table.entries tr { border: 1px solid var(--border); border-radius: var(--radius, 8px); background: var(--panel); margin-bottom: var(--space-3); padding: var(--space-2) 0; }
+  table.entries td { display: flex; gap: var(--space-3); border-bottom: 0; padding: var(--space-1) var(--space-3); white-space: normal; }
+  table.entries td::before { content: attr(data-label); flex: 0 0 96px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); }
+  table.entries td[data-label=""]::before { display: none; }
+  table.entries td[data-label=""] { justify-content: flex-end; }
+  table.entries tr.flag-form-row { display: block; }
+  table.entries tr.flag-form-row select, table.entries tr.flag-form-row input { width: 100%; }
+}
 table.table td.nowrap { white-space: nowrap; }
 table.table td.wrap { overflow-wrap: anywhere; }
 table.table th { color: var(--text-faint); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }

@@ -96,7 +96,7 @@ export function buildLogForm({ categories, tasks, initialValues = null, onSubmit
   });
 
   const evidenceInput = el('input', {
-    type: 'text', placeholder: 'A link, or just describe it - e.g. "Ask Sam, she was in the meeting" (optional)', value: draft.evidenceUrl,
+    type: 'text', placeholder: 'A link to where it is documented, e.g. OneNote or SharePoint (optional)', value: draft.evidenceUrl,
     on: { input: (e) => { draft.evidenceUrl = e.target.value; } },
   });
 
@@ -118,7 +118,7 @@ export function buildLogForm({ categories, tasks, initialValues = null, onSubmit
     field('Description', descriptionInput, {
       info: 'Write enough that future-you remembers exactly what this was, and when - handy if this entry ever gets flagged and you need to explain it.',
     }),
-    field('Where can it be found?', evidenceInput, { hint: 'Optional - a link to the document, or who to ask.' }),
+    field('Where can it be found?', evidenceInput, { hint: 'Optional - a link to the page or document, for example in OneNote or SharePoint.' }),
     submitBtn,
   );
 

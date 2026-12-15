@@ -235,7 +235,7 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
         el('li', { text: 'Go to "Log Effort".' }),
         el('li', { text: 'Pick the Category that best matches what you did, then the specific Task under it.' }),
         el('li', { text: 'Nothing fits? Choose "Other - not listed" and describe it in a few words - an admin reviews these and either adds a real task for it or links it to one that already exists.' }),
-        el('li', { text: 'Pick the date, rate the Impact and how well documented it is, write a short description, and say where it can be found if you can (a link to the document, or who to ask).' }),
+        el('li', { text: 'Pick the date, rate the Impact and how well documented it is, write a short description, and add a link to where it is documented if you can (for example OneNote or SharePoint).' }),
         el('li', { text: 'Submit. You can see and edit your own entries any time under "My Logs" - and download them all as a CSV file from the "Export" panel there.' }),
       ]),
     ]),

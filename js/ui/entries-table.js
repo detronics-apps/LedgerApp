@@ -91,7 +91,7 @@ export function buildEntriesTable(entries, {
         flagRow ? el('button', {
           type: 'button', class: 'btn btn-icon', 'aria-label': 'Flag this entry for a second look',
           title: 'Ask for a second look on this entry - not an accusation, just a check.',
-          on: { click: () => { flagRow.style.display = flagRow.style.display === 'none' ? 'table-row' : 'none'; } },
+          on: { click: () => { flagRow.style.display = flagRow.style.display === 'none' ? '' : 'none'; } },
         }, el('span', { 'aria-hidden': 'true', text: '⚑' })) : null,
         onDelete ? el('button', {
           type: 'button', class: 'btn btn-icon btn-danger', 'aria-label': 'Delete this entry', title: 'Delete this entry',
@@ -99,11 +99,13 @@ export function buildEntriesTable(entries, {
         }, el('span', { 'aria-hidden': 'true', html: TRASH_ICON })) : null,
       ])));
     }
+    // Labels are shown beside each value when the table turns into cards on a phone.
+    cells.forEach((td, i) => td.setAttribute('data-label', headers[i]));
     rows.push(el('tr', {}, cells));
     if (flagRow) rows.push(flagRow);
   }
 
-  return el('div', { class: 'table-scroll' }, el('table', { class: 'table' }, [
+  return el('div', { class: 'table-scroll' }, el('table', { class: 'table entries' }, [
     el('thead', {}, el('tr', {}, headers.map((h) => el('th', { text: h })))),
     el('tbody', {}, rows),
   ]));

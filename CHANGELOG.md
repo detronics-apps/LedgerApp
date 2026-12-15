@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.20
+- Phones: ledger tables (My Logs and Company Ledger) now show each entry as a
+  card with labelled lines, and the action icons at the bottom of the card, so
+  nothing is hidden off to the right. Desktop is unchanged.
+- "Where can it be found?" now asks for a link to where it is documented (for
+  example OneNote or SharePoint). The "Ask Sam" example is gone. Plain text is
+  still accepted, but nothing suggests it any more.
+
 ## 0.6.19
 - Tab bar: Settings and How to use now sit together at the end, after the last rule, with
   nothing after them (Detronics skill r14). For admins the bar used to run on past How to use
