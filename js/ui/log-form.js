@@ -118,7 +118,7 @@ export function buildLogForm({ categories, tasks, initialValues = null, onSubmit
     field('Description', descriptionInput, {
       info: 'Write enough that future-you remembers exactly what this was, and when - handy if this entry ever gets flagged and you need to explain it.',
     }),
-    field('Evidence', evidenceInput, { hint: 'Optional - a link, document, or minutes of a meeting.' }),
+    field('Where can it be found?', evidenceInput, { hint: 'Optional - a link to the document, or who to ask.' }),
     submitBtn,
   );
 

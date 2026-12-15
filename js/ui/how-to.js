@@ -164,7 +164,7 @@ function adminSections(isFullAdmin) {
       el('p', {}, 'Go to "Custom Task Review" to see every entry someone logged under "Other - not listed".'),
       el('ul', {}, [
         el('li', { text: 'If it\'s a genuinely new kind of task, click "Promote" to turn it into a real task under its category. It\'ll then show up on the log-entry form for everyone.' }),
-        el('li', { text: 'If it actually matches a task that already exists (just worded differently), use "Link to existing" to pick which one it should count as. This recalculates its points using that task\'s weight - everything the employee entered (description, evidence, impact, documentation, date) stays exactly as logged.' }),
+        el('li', { text: 'If it actually matches a task that already exists (just worded differently), use "Link to existing" to pick which one it should count as. This recalculates its points using that task\'s weight - everything the employee entered (description, where to find it, impact, documentation, date) stays exactly as logged.' }),
       ]),
     ]),
   );
@@ -235,7 +235,7 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
         el('li', { text: 'Go to "Log Effort".' }),
         el('li', { text: 'Pick the Category that best matches what you did, then the specific Task under it.' }),
         el('li', { text: 'Nothing fits? Choose "Other - not listed" and describe it in a few words - an admin reviews these and either adds a real task for it or links it to one that already exists.' }),
-        el('li', { text: 'Pick the date, rate the Impact and how well documented it is, write a short description, and add an evidence link if you have one.' }),
+        el('li', { text: 'Pick the date, rate the Impact and how well documented it is, write a short description, and say where it can be found if you can (a link to the document, or who to ask).' }),
         el('li', { text: 'Submit. You can see and edit your own entries any time under "My Logs" - and download them all as a CSV file from the "Export" panel there.' }),
       ]),
     ]),
@@ -272,7 +272,7 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
       el('p', {}, "Nobody expects perfect precision here. It's a judgement call, and reasonable people will land differently on borderline cases - that's fine. What matters is rating what really happened, not the best story you could tell about it. If a rating still looks off to someone, that's what \"Flag it\" (below) is for."),
     ]),
     section('Doing the same thing again? Use "Relog".', [
-      el('p', {}, 'Every entry on "My Logs" has a "Relog" button. It starts a new entry pre-filled with the same category, task, impact, documentation, description and evidence - but dated today. Change whatever\'s different and submit in seconds, instead of filling in the form from scratch. Handy for anything you do daily or weekly.'),
+      el('p', {}, 'Every entry on "My Logs" has a "Relog" button (the two circular arrows). It starts a new entry pre-filled with the same category, task, impact, documentation, description and where to find it - but dated today. Change whatever\'s different and submit in seconds, instead of filling in the form from scratch. Handy for anything you do daily or weekly.'),
     ]),
     section('Logging rules', rules.length === 0
       ? [el('p', {}, 'No extra rules are active right now beyond the basics above - log what you did, as often as it happens.')]

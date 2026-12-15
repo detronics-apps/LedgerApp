@@ -2,7 +2,10 @@ import { el, select } from './dom.js';
 import { formatDate, formatPoints } from '../format.js';
 import { FLAG_REASONS } from '../flags.js';
 
-const TRASH_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg>';
+const icon = (path) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+const TRASH_ICON = icon('M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6');
+const EDIT_ICON = icon('M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z');
+const RELOG_ICON = icon('M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3');
 
 function buildFlagForm(entry, colspan, onFlag) {
   const reasonSelect = select(FLAG_REASONS, FLAG_REASONS[0].value, () => {});
@@ -37,7 +40,7 @@ export function buildEntriesTable(entries, {
     return el('p', { class: 'muted', text: 'Nothing logged yet.' });
   }
 
-  const headers = ['Date', 'Category', 'Task', 'Impact', 'Documented', 'Description', 'Evidence'];
+  const headers = ['Date', 'Category', 'Task', 'Impact', 'Documented', 'Description', 'Where to find it'];
   if (showPoints) headers.splice(5, 0, 'Points');
   if (showOwner) headers.splice(1, 0, 'Person');
   if (onEdit || onDelete || onRelog || onFlag) headers.push('');
@@ -79,11 +82,14 @@ export function buildEntriesTable(entries, {
     if (onEdit || onDelete || onRelog || onFlag) {
       cells.push(el('td', {}, el('div', { class: 'entry-actions' }, [
         onRelog ? el('button', {
-          type: 'button', class: 'btn', text: 'Relog',
-          title: 'Start a new entry pre-filled from this one, dated today.',
+          type: 'button', class: 'btn btn-icon', 'aria-label': 'Relog this entry',
+          title: 'Relog: start a new entry pre-filled from this one, dated today.',
           on: { click: () => onRelog(entry) },
-        }) : null,
-        onEdit ? el('button', { type: 'button', class: 'btn', text: 'Edit', on: { click: () => onEdit(entry) } }) : null,
+        }, el('span', { 'aria-hidden': 'true', html: RELOG_ICON })) : null,
+        onEdit ? el('button', {
+          type: 'button', class: 'btn btn-icon', 'aria-label': 'Edit this entry', title: 'Edit this entry',
+          on: { click: () => onEdit(entry) },
+        }, el('span', { 'aria-hidden': 'true', html: EDIT_ICON })) : null,
         flagRow ? el('button', {
           type: 'button', class: 'btn btn-icon', 'aria-label': 'Flag this entry for a second look',
           title: 'Ask for a second look on this entry - not an accusation, just a check.',

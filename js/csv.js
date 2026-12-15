@@ -1,5 +1,5 @@
-const FULL_HEADERS = ['Date', 'Person', 'Email', 'Category', 'Task', 'Impact', 'Documentation', 'Points', 'Description', 'Evidence', 'Validated'];
-const PERSONAL_HEADERS = ['Date', 'Category', 'Task', 'Impact', 'Documentation', 'Points', 'Description', 'Evidence', 'Validated'];
+const FULL_HEADERS = ['Date', 'Person', 'Email', 'Category', 'Task', 'Impact', 'Documentation', 'Points', 'Description', 'Where to find it', 'Validated'];
+const PERSONAL_HEADERS = ['Date', 'Category', 'Task', 'Impact', 'Documentation', 'Points', 'Description', 'Where to find it', 'Validated'];
 
 function csvEscape(value) {
   const s = String(value ?? '');

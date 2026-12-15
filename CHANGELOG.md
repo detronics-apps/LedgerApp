@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.17
+- Relog and Edit are now round icon buttons (circular arrows, pencil), like
+  Flag and Delete.
+- "Evidence" is now "Where can it be found?" on the form and "Where to find
+  it" in tables and the CSV export, because it is about where the
+  documentation lives, not about proving anything.
+
 ## 0.6.16
 - "Proof" is now "Documentation". The form asks "How well documented is it?"
   with the levels Not written down / Partly written down / Fully documented,
