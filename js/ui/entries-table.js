@@ -2,6 +2,8 @@ import { el, select } from './dom.js';
 import { formatDate, formatPoints } from '../format.js';
 import { FLAG_REASONS } from '../flags.js';
 
+const TRASH_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg>';
+
 function buildFlagForm(entry, colspan, onFlag) {
   const reasonSelect = select(FLAG_REASONS, FLAG_REASONS[0].value, () => {});
   const noteInput = el('input', { type: 'text', placeholder: 'Optional note - what makes you think so?' });
@@ -75,7 +77,7 @@ export function buildEntriesTable(entries, {
     const flagRow = canFlagThis ? buildFlagForm(entry, headers.length, onFlag) : null;
 
     if (onEdit || onDelete || onRelog || onFlag) {
-      cells.push(el('td', {}, [
+      cells.push(el('td', {}, el('div', { class: 'entry-actions' }, [
         onRelog ? el('button', {
           type: 'button', class: 'btn', text: 'Relog',
           title: 'Start a new entry pre-filled from this one, dated today.',
@@ -88,10 +90,10 @@ export function buildEntriesTable(entries, {
           on: { click: () => { flagRow.style.display = flagRow.style.display === 'none' ? 'table-row' : 'none'; } },
         }, el('span', { 'aria-hidden': 'true', text: '⚑' })) : null,
         onDelete ? el('button', {
-          type: 'button', class: 'btn btn-danger', text: 'Delete',
+          type: 'button', class: 'btn btn-icon btn-danger', 'aria-label': 'Delete this entry', title: 'Delete this entry',
           on: { click: () => { if (confirm('Delete this entry? This cannot be undone.')) onDelete(entry); } },
-        }) : null,
-      ]));
+        }, el('span', { 'aria-hidden': 'true', html: TRASH_ICON })) : null,
+      ])));
     }
     rows.push(el('tr', {}, cells));
     if (flagRow) rows.push(flagRow);

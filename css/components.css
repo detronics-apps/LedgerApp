@@ -71,6 +71,7 @@ input, select, textarea {
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table.table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
 table.table th, table.table td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+table.table .entry-actions { display: flex; flex-wrap: wrap; gap: var(--space-1, 4px); }
 table.table td.nowrap { white-space: nowrap; }
 table.table td.wrap { overflow-wrap: anywhere; }
 table.table th { color: var(--text-faint); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }

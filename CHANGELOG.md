@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.15
+- Delete is now a round trash-can icon button, like the flag, so the actions
+  column is narrow and no longer gets cut off at the right edge. The
+  buttons sit side by side.
+
 ## 0.6.14
 - Fixed: the pinned Delete/Flag column added in 0.6.2 sat on top of the
   Evidence column. The real cause was a long unbroken piece of evidence or
