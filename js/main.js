@@ -16,7 +16,7 @@ import { formatDate } from './format.js';
 import { entriesToCsv } from './csv.js';
 import { FLAG_STATUSES, flagReasonLabel, flagStatusLabel, hasActiveFlagFrom } from './flags.js';
 
-export const APP_VERSION = '0.6.18';
+export const APP_VERSION = '0.6.19';
 
 const THEME_KEY = 'impact-ledger-theme';
 const THEME_ORDER = ['system', 'light', 'dark'];
@@ -67,7 +67,9 @@ function myRecentActivity(forDate) {
 const dom = {};
 
 // Grouped by kind, not alphabetically: the employee's own pages, then company-wide pages,
-// then the help tab - each group fenced off with a hairline (see nav.js's `sep` entries).
+// then (for admins) the admin pages, then - after the last rule - the tabs about the app:
+// Settings (full admins only), then How to use, with nothing after them (skill r14).
+// Each group is fenced off with a hairline (see nav.js's `sep` entries).
 const EMPLOYEE_TABS = [
   { id: 'log', label: 'Log Effort' },
   { id: 'my-logs', label: 'My Logs' },
@@ -75,27 +77,27 @@ const EMPLOYEE_TABS = [
   { sep: true },
   { id: 'ledger', label: 'Company Ledger' },
   { id: 'company-stats', label: 'Company Stats' },
-  { sep: true },
-  { id: 'how-to', label: 'How to use' },
 ];
 const ADMIN_TABS = [
   { id: 'admin-dashboard', label: 'Admin Dashboard' },
   { id: 'admin-manage', label: 'Manage Tasks & Categories' },
   { id: 'admin-review', label: 'Custom Task Review' },
-  { id: 'admin-settings', label: 'Settings' },
 ];
+const SETTINGS_TAB = { id: 'admin-settings', label: 'Settings' };
+const HOW_TO_TAB = { id: 'how-to', label: 'How to use' };
 
 function isScopedAdmin() { return !state.isAdmin && state.adminCategoryIds.length > 0; }
 
 function tabsFor(state) {
-  if (state.isAdmin) return [...EMPLOYEE_TABS, { sep: true }, ...ADMIN_TABS];
+  if (state.isAdmin) return [...EMPLOYEE_TABS, { sep: true }, ...ADMIN_TABS, { sep: true }, SETTINGS_TAB, HOW_TO_TAB];
   if (isScopedAdmin()) {
     return [...EMPLOYEE_TABS, { sep: true },
       { id: 'admin-dashboard', label: 'Admin Dashboard' },
       { id: 'admin-manage', label: 'Manage Tasks & Categories' },
+      { sep: true }, HOW_TO_TAB,
     ];
   }
-  return EMPLOYEE_TABS;
+  return [...EMPLOYEE_TABS, { sep: true }, HOW_TO_TAB];
 }
 
 /** Every admin (full or category-scoped) reaches the Admin Dashboard; a scoped

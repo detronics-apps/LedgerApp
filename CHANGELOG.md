@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.19
+- Tab bar: Settings and How to use now sit together at the end, after the last rule, with
+  nothing after them (Detronics skill r14). For admins the bar used to run on past How to use
+  into the admin tabs and end with Settings; it now reads ... | Admin Dashboard · Manage Tasks &
+  Categories · Custom Task Review | Settings · How to use. Employees and category admins, who have
+  no Settings tab, keep How to use alone after the rule.
+
 ## 0.6.18
 - Company Ledger: the filters start collapsed (and stay as you leave them), the
   Person column is hidden for everyone including admins, which gives the
