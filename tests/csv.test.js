@@ -9,7 +9,7 @@ const entry = {
 };
 
 test('an empty ledger is just the header row', () => {
-  assert.equal(entriesToCsv([]), 'Date,Person,Email,Category,Task,Impact,Proof,Points,Description,Evidence,Validated');
+  assert.equal(entriesToCsv([]), 'Date,Person,Email,Category,Task,Impact,Documentation,Points,Description,Evidence,Validated');
 });
 
 test('a plain entry becomes a comma-joined row', () => {
@@ -41,7 +41,7 @@ test('a personal export (ownerEmail) states the email once and drops Person/Emai
   const lines = csv.split('\r\n');
   assert.equal(lines[0], 'Export for: jane@research-square.com');
   assert.equal(lines[1], '');
-  assert.equal(lines[2], 'Date,Category,Task,Impact,Proof,Points,Description,Evidence,Validated');
+  assert.equal(lines[2], 'Date,Category,Task,Impact,Documentation,Points,Description,Evidence,Validated');
   assert.equal(lines[3], '2026-09-21,Engineering Excellence,Fixed a bug,3,2,6,Fixed the flaky test.,,No');
   assert.doesNotMatch(csv, /Jane Doe/);
 });

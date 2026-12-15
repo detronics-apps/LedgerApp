@@ -2,7 +2,7 @@
 
 A pilot tool for Research Square Engineering Services to measure what
 engineers consider "extra effort" outside normal engineering work. Employees
-log contributions (category, task, impact, proof, description); everyone can
+log contributions (category, task, impact, documentation, description); everyone can
 browse the full company ledger and stats; admins manage the task/category
 list, weights, and a review queue for anything logged as "Other".
 
@@ -82,7 +82,7 @@ editing each category individually. See `categoryWeightFor()` in
 **Known limitation - entry weights are not cross-checked against the source
 documents.** The rules validate that a logged entry's `taskWeight` and
 `categoryWeight` are numbers and positive, and that `points` equals
-`impact * proof * taskWeight * categoryWeight` - but they do not verify that
+`impact * documentation * taskWeight * categoryWeight` - but they do not verify that
 those weight values match the *current* weight actually stored on that
 task/category document in the `tasks`/`categories` collections. A signed-in
 user could theoretically submit an inflated `taskWeight` or `categoryWeight`

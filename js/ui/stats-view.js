@@ -84,7 +84,7 @@ export function buildStatsView(summary, participation = null, { hidePoints = fal
   ]));
 
   panels.push(el('div', { class: 'panel' }, [
-    el('h3', { text: 'Proof distribution (1-3)' }),
+    el('h3', { text: 'How well documented (1-3)' }),
     distributionList(summary.proofDistribution),
   ]));
 

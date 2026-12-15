@@ -45,7 +45,7 @@ export function buildReviewView(customEntries, { onPromote, onLink, categories =
 
   return el('div', { class: 'panel' }, [
     el('h3', { text: 'Custom task review' }),
-    el('p', { class: 'muted', text: 'Things employees logged that were not on the task list. Add a new task if this keeps coming up, or link it to an existing task if it already fits one - either way, the employee\'s own impact/proof/points never change.' }),
+    el('p', { class: 'muted', text: 'Things employees logged that were not on the task list. Add a new task if this keeps coming up, or link it to an existing task if it already fits one - either way, the employee\'s own impact/documentation/points never change.' }),
     el('div', { class: 'table-scroll' }, el('table', { class: 'table' }, [
       el('thead', {}, el('tr', {}, ['Date', 'Person', 'Category', 'What they typed', 'Description', 'Add as new', 'Link to existing'].map((h) => el('th', { text: h })))),
       el('tbody', {}, customEntries.map((entry) => el('tr', {}, [

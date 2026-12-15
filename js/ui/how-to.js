@@ -137,9 +137,9 @@ function adminSections(isFullAdmin) {
         ]),
       ]),
       section('Admin: how scoring works and how to change it', [
-        el('p', {}, 'Points = Impact x Proof x Task weight x Category weight.'),
+        el('p', {}, 'Points = Impact x Documentation x Task weight x Category weight.'),
         el('ul', {}, [
-          el('li', { text: 'Impact (1-5) and Proof (1-3) are fixed scales. Everyone uses the same one - the employee picks these when logging, and admins can\'t change them on a single entry.' }),
+          el('li', { text: 'Impact (1-5) and Documentation (1-3) are fixed scales. Everyone uses the same one - the employee picks these when logging, and admins can\'t change them on a single entry.' }),
           el('li', { text: 'Task weight can be changed: edit the "Weight" field on a task\'s row in "Manage Tasks & Categories" and click Save to make that task worth more or less.' }),
           el('li', { text: 'Category weight comes from a contribution type, not a number you set per category. Pick Cultural, Operational, or Leadership on a category\'s row. Each type\'s own weight (default x1 / x1.5 / x2) is set on the "Settings" tab - change it there and every category of that type updates immediately.' }),
           el('li', { text: 'Weight changes are never retroactive. They only affect entries logged, edited, or relinked after the change - each entry keeps the points it was given when it was saved.' }),
@@ -155,7 +155,7 @@ function adminSections(isFullAdmin) {
       el('ul', {}, [
         el('li', { text: 'If more than one person flagged the same entry, you\'ll see a count ("Flagged by 2") instead of duplicate rows, with every reason and note listed together.' }),
         el('li', { text: 'Set the status to "Under review" while you look into it, or straight to "Updated" or "Rejected" once you\'ve decided. This updates everyone\'s flag on that entry at once, and each person who flagged it sees the new status on their own "My Logs" page.' }),
-        el('li', { text: 'There\'s no way for an admin to change someone else\'s impact, proof, or description directly. If a flag looks valid, ask the entry\'s owner (e.g. on Slack) to fix it themselves from "My Logs", then set the flag to "Updated". If the entry is fine as it is, set it to "Rejected".' }),
+        el('li', { text: 'There\'s no way for an admin to change someone else\'s impact, documentation, or description directly. If a flag looks valid, ask the entry\'s owner (e.g. on Slack) to fix it themselves from "My Logs", then set the flag to "Updated". If the entry is fine as it is, set it to "Rejected".' }),
         el('li', { text: 'Who raised a flag is only ever visible here, to admins - never to the entry\'s owner or anyone else. Following up stays between you and them, not a public callout.' }),
         el('li', { text: 'Once every flag on an entry is resolved (Updated or Rejected), it drops off this panel. It can be flagged again later if something new comes up.' }),
       ]),
@@ -164,7 +164,7 @@ function adminSections(isFullAdmin) {
       el('p', {}, 'Go to "Custom Task Review" to see every entry someone logged under "Other - not listed".'),
       el('ul', {}, [
         el('li', { text: 'If it\'s a genuinely new kind of task, click "Promote" to turn it into a real task under its category. It\'ll then show up on the log-entry form for everyone.' }),
-        el('li', { text: 'If it actually matches a task that already exists (just worded differently), use "Link to existing" to pick which one it should count as. This recalculates its points using that task\'s weight - everything the employee entered (description, evidence, impact, proof, date) stays exactly as logged.' }),
+        el('li', { text: 'If it actually matches a task that already exists (just worded differently), use "Link to existing" to pick which one it should count as. This recalculates its points using that task\'s weight - everything the employee entered (description, evidence, impact, documentation, date) stays exactly as logged.' }),
       ]),
     ]),
   );
@@ -235,7 +235,7 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
         el('li', { text: 'Go to "Log Effort".' }),
         el('li', { text: 'Pick the Category that best matches what you did, then the specific Task under it.' }),
         el('li', { text: 'Nothing fits? Choose "Other - not listed" and describe it in a few words - an admin reviews these and either adds a real task for it or links it to one that already exists.' }),
-        el('li', { text: 'Pick the date, rate the Impact and the Proof, write a short description, and add an evidence link if you have one.' }),
+        el('li', { text: 'Pick the date, rate the Impact and how well documented it is, write a short description, and add an evidence link if you have one.' }),
         el('li', { text: 'Submit. You can see and edit your own entries any time under "My Logs" - and download them all as a CSV file from the "Export" panel there.' }),
       ]),
     ]),
@@ -272,7 +272,7 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
       el('p', {}, "Nobody expects perfect precision here. It's a judgement call, and reasonable people will land differently on borderline cases - that's fine. What matters is rating what really happened, not the best story you could tell about it. If a rating still looks off to someone, that's what \"Flag it\" (below) is for."),
     ]),
     section('Doing the same thing again? Use "Relog".', [
-      el('p', {}, 'Every entry on "My Logs" has a "Relog" button. It starts a new entry pre-filled with the same category, task, impact, proof, description and evidence - but dated today. Change whatever\'s different and submit in seconds, instead of filling in the form from scratch. Handy for anything you do daily or weekly.'),
+      el('p', {}, 'Every entry on "My Logs" has a "Relog" button. It starts a new entry pre-filled with the same category, task, impact, documentation, description and evidence - but dated today. Change whatever\'s different and submit in seconds, instead of filling in the form from scratch. Handy for anything you do daily or weekly.'),
     ]),
     section('Logging rules', rules.length === 0
       ? [el('p', {}, 'No extra rules are active right now beyond the basics above - log what you did, as often as it happens.')]
@@ -287,7 +287,7 @@ export function buildHowTo(settings = DEFAULT_SETTINGS, { isAdmin = false, isSco
       el('p', {}, 'This only works if we trust each other to catch mistakes, not to police each other. Any entry that isn\'t yours has a "Flag" button on the Company Ledger.'),
       el('ol', {}, [
         el('li', { text: 'Click "Flag" - a small form opens under that row.' }),
-        el('li', { text: 'Pick a reason: looks like a duplicate, impact rated too high or too low, proof rated too high or too low, or other.' }),
+        el('li', { text: 'Pick a reason: looks like a duplicate, impact rated too high or too low, documentation rated too high or too low, or other.' }),
         el('li', { text: 'Add an optional note (what made you look twice) and click "Submit flag".' }),
       ]),
       el('p', {}, 'What happens next:'),

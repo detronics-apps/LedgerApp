@@ -362,27 +362,31 @@ described it plainly? Nobody expects perfect precision. It is a judgement
 call and reasonable people will differ on borderline cases. Flagging exists
 for the entries that still look wrong.
 
-### 4.7 Proof: how much effort went into the record
+### 4.7 Documentation: how well is it written down
 
-**Decided.** Proof is a three level scale, defined by how much effort went
-into producing the proof:
+**Decided.** The form asks "How well documented is it?" It is a three level
+scale. (It was first called "Proof". The owner changed it because the tool is
+not there for people to prove they did something. It is there to capture which
+gaps are being filled, and how much of that work is written down.)
 
-1. **Trust me.** Verbal only. Your word, or a colleague who can vouch for it
-   out loud.
-2. **A reference.** Some effort went into recording it: an email, meeting
-   minutes, or similar.
-3. **The full record.** The effort is captured in an actual document,
+1. **Not written down.** Verbal only. It is known by word of mouth, or a
+   colleague can vouch for it out loud.
+2. **Partly written down.** Some effort went into recording it: an email,
+   meeting minutes, or similar.
+3. **Fully documented.** The effort is captured in an actual document,
    presentation, or tool that everyone can see and use. For example a
    training guide, a written explanation, or a link to a page that lays it out.
 
-**Why.** The owner's reasoning: proof one is a verbal proof, either your word
-or a person that can vouch. Proof two is some effort put into the proof,
-like an email or minutes of a meeting. Proof three is the effort actually
-captured in something everyone can see and use.
+**Why.** Level one is verbal, either your word or a person who can vouch.
+Level two is some effort put into recording it, like an email or minutes of a
+meeting. Level three is the effort captured in something everyone can see and
+use.
 
-This also does something good for the company. A level 3 proof is itself
-useful to others. The effort has been turned into something the whole company
-can use, which is the knowledge-sharing goal again.
+This also does something good for the company. Work that is fully documented
+is itself useful to others. The effort has been turned into something the
+whole company can use, which is the knowledge-sharing goal again. Work that is
+not written down is exactly the risk the tool exists to find: if that person is
+away, nobody else can pick it up.
 
 **Prevents.** A scale that only rewards paperwork for its own sake. It also
 means honest, undocumented work can still be logged (level 1) and is not

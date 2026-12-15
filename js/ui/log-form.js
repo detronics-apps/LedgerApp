@@ -112,7 +112,9 @@ export function buildLogForm({ categories, tasks, initialValues = null, onSubmit
     field('How much impact did you think it had?', pickerHost.impact, {
       info: 'Score what actually happened - not a hypothetical, and not just how many people it reached. See "How do I judge impact fairly?" on the How-to page for the full explanation.',
     }),
-    field('What proof do you have?', pickerHost.proof),
+    field('How well documented is it?', pickerHost.proof, {
+      info: 'This is not about proving you did it. It records how much of this work is written down, so we can see which gaps are still only in someone\'s head.',
+    }),
     field('Description', descriptionInput, {
       info: 'Write enough that future-you remembers exactly what this was, and when - handy if this entry ever gets flagged and you need to explain it.',
     }),

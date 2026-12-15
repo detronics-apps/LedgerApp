@@ -11,7 +11,7 @@ export function validateEntryDraft(draft) {
     errors.impact = 'Choose an impact level.';
   }
   if (!Number.isInteger(draft.proof) || draft.proof < 1 || draft.proof > 3) {
-    errors.proof = 'Choose a proof level.';
+    errors.proof = 'Choose how well documented it is.';
   }
   if (!(draft.description || '').trim()) errors.description = 'Add a short description.';
 

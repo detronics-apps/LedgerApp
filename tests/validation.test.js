@@ -47,7 +47,7 @@ test('a non-custom task with empty taskId is invalid', () => {
 test('impact and proof out of range are reported', () => {
   const result = validateEntryDraft({ ...baseDraft, impact: 0, proof: 4 });
   assert.equal(result.errors.impact, 'Choose an impact level.');
-  assert.equal(result.errors.proof, 'Choose a proof level.');
+  assert.equal(result.errors.proof, 'Choose how well documented it is.');
 });
 
 test('a blank description is reported', () => {

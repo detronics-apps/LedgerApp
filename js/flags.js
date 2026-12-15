@@ -4,8 +4,8 @@ export const FLAG_REASONS = [
   { value: 'duplicate', label: 'Looks like a duplicate' },
   { value: 'impact-too-high', label: 'Impact rated too high' },
   { value: 'impact-too-low', label: 'Impact rated too low' },
-  { value: 'proof-too-high', label: 'Proof rated too high' },
-  { value: 'proof-too-low', label: 'Proof rated too low' },
+  { value: 'proof-too-high', label: 'Documentation rated too high' },
+  { value: 'proof-too-low', label: 'Documentation rated too low' },
   { value: 'other', label: 'Other' },
 ];
 

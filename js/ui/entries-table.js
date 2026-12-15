@@ -37,7 +37,7 @@ export function buildEntriesTable(entries, {
     return el('p', { class: 'muted', text: 'Nothing logged yet.' });
   }
 
-  const headers = ['Date', 'Category', 'Task', 'Impact', 'Proof', 'Description', 'Evidence'];
+  const headers = ['Date', 'Category', 'Task', 'Impact', 'Documented', 'Description', 'Evidence'];
   if (showPoints) headers.splice(5, 0, 'Points');
   if (showOwner) headers.splice(1, 0, 'Person');
   if (onEdit || onDelete || onRelog || onFlag) headers.push('');

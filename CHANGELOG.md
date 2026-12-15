@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.16
+- "Proof" is now "Documentation". The form asks "How well documented is it?"
+  with the levels Not written down / Partly written down / Fully documented,
+  because the tool records which gaps are filled and how much is written
+  down, not whether anyone can prove it. Renamed in the form, tables, stats,
+  flag reasons, CSV export (column "Documentation") and the How-to page.
+  Points and stored data are unchanged.
+
 ## 0.6.15
 - Delete is now a round trash-can icon button, like the flag, so the actions
   column is narrow and no longer gets cut off at the right edge. The
